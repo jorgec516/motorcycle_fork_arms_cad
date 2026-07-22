@@ -1,0 +1,335 @@
+// Zero DSR Motodemic Headlight Mount Arm
+// RH arm with rounded fork-tab outer corners and flat tab roots.
+@settings(defaultLengthUnit = mm, kclVersion = 2.0)
+
+plateThickness = 9.5mm
+clampHoleSpacing = 45mm
+clampHoleDiameter = 5.5mm
+tabEdgeInset = 5mm
+tabSideViewWidth = tabEdgeInset
+tabSideViewLength = 14mm
+tabHoleFaceSize = 10mm
+tabHalfFaceSize = tabEdgeInset / 2
+tabSideHalfWidth = tabSideViewWidth / 2
+tabRootX = tabHoleFaceSize
+tabOuterX = tabRootX - tabSideViewLength
+tabHoleCenterX = 0mm
+tabOuterCornerRadius = 1.5mm
+interTabLeadLength = 9mm
+scoopCenterX = 2mm
+scoopArcRadius = sqrt((tabRootX - scoopCenterX) ^ 2 + (clampHoleSpacing / 2 - (tabSideHalfWidth + interTabLeadLength)) ^ 2)
+
+turnSignalForwardOffset = 85mm
+turnSignalHoleDiameter = 10.5mm
+turnSignalLocatorDiameter = 5mm
+bucketMountForwardOffset = 185mm
+bucketMountHoleDiameter = 10.5mm
+bucketEndWidth = 24mm
+bucketEndRadius = bucketEndWidth / 2
+midArmWidth = 40mm
+midArmStationX = 130mm
+
+upperRailZ = tabSideHalfWidth + tabHoleFaceSize
+lowerRailStartZ = -clampHoleSpacing - tabSideHalfWidth - tabHoleFaceSize
+midArmLowerZ = upperRailZ - midArmWidth
+upperTabTopZ = tabSideHalfWidth
+upperTabBottomZ = -tabSideHalfWidth
+lowerTabTopZ = -clampHoleSpacing + tabSideHalfWidth
+lowerTabBottomZ = -clampHoleSpacing - tabSideHalfWidth
+bucketBlendX = bucketMountForwardOffset - 14mm
+tabOuterTopCornerCenterX = tabRootX + tabOuterCornerRadius
+tabOuterTopCornerCenterZ = upperRailZ - tabOuterCornerRadius
+lowerOuterCornerCenterX = tabRootX + tabOuterCornerRadius
+lowerOuterCornerCenterZ = lowerRailStartZ + tabOuterCornerRadius
+tabHoleCutLength = plateThickness + 2mm
+mainHoleCutLength = plateThickness + 2mm
+
+outerProfile = sketch(on = XZ) {
+  upperArmRail = line(start = [var 171mm, var 12mm], end = [var 6.5mm, var 12mm])
+  upperOuterCornerRound = arc(start = [var 6.5mm, var 12mm], end = [var 5mm, var 10.5mm], center = [var 6.5mm, var 10.5mm])
+  upperTabInboardSide = line(start = [var 5mm, var 10.5mm], end = [var 5mm, var 7mm])
+  upperTabTop = line(start = [var 5mm, var 7mm], end = [var -9mm, var 7mm])
+  upperTabFace = line(start = [var -9mm, var 7mm], end = [var -9mm, var -7mm])
+  upperTabBottom = line(start = [var -9mm, var -7mm], end = [var 5mm, var -7mm])
+  upperScoopLead = line(start = [var 5mm, var -7mm], end = [var 5mm, var -16mm])
+  clampScoop = arc(start = [var 5mm, var -29mm], end = [var 5mm, var -16mm], center = [var 2mm, var -22.5mm])
+  lowerScoopLead = line(start = [var 5mm, var -29mm], end = [var 5mm, var -38mm])
+  lowerTabTop = line(start = [var 5mm, var -38mm], end = [var -9mm, var -38mm])
+  lowerTabFace = line(start = [var -9mm, var -38mm], end = [var -9mm, var -52mm])
+  lowerTabBottom = line(start = [var -9mm, var -52mm], end = [var 5mm, var -52mm])
+  lowerTabInboardSide = line(start = [var 5mm, var -52mm], end = [var 5mm, var -55.5mm])
+  lowerOuterCornerRound = arc(start = [var 5mm, var -55.5mm], end = [var 6.5mm, var -57mm], center = [var 6.5mm, var -55.5mm])
+  lowerRailRear = line(start = [var 6.5mm, var -57mm], end = [var 130mm, var -23mm])
+  lowerRailFront = line(start = [var 130mm, var -23mm], end = [var 185mm, var -12mm])
+  bucketEndArc = arc(start = [var 185mm, var -12mm], end = [var 185mm, var 12mm], center = [var 185mm, var 0mm])
+  upperBucketFacet = line(start = [var 185mm, var 12mm], end = [var 171mm, var 12mm])
+
+  coincident([
+    upperArmRail.end,
+    upperOuterCornerRound.start
+  ])
+  coincident([
+    upperOuterCornerRound.end,
+    upperTabInboardSide.start
+  ])
+  coincident([
+    upperTabInboardSide.end,
+    upperTabTop.start
+  ])
+  coincident([upperTabTop.end, upperTabFace.start])
+  coincident([upperTabFace.end, upperTabBottom.start])
+  coincident([
+    upperTabBottom.end,
+    upperScoopLead.start
+  ])
+  coincident([upperScoopLead.end, clampScoop.end])
+  coincident([clampScoop.start, lowerScoopLead.start])
+  coincident([lowerScoopLead.end, lowerTabTop.start])
+  coincident([lowerTabTop.end, lowerTabFace.start])
+  coincident([lowerTabFace.end, lowerTabBottom.start])
+  coincident([
+    lowerTabBottom.end,
+    lowerTabInboardSide.start
+  ])
+  coincident([
+    lowerTabInboardSide.end,
+    lowerOuterCornerRound.start
+  ])
+  coincident([
+    lowerOuterCornerRound.end,
+    lowerRailRear.start
+  ])
+  coincident([
+    lowerRailRear.end,
+    lowerRailFront.start
+  ])
+  coincident([lowerRailFront.end, bucketEndArc.start])
+  coincident([
+    bucketEndArc.end,
+    upperBucketFacet.start
+  ])
+  coincident([
+    upperBucketFacet.end,
+    upperArmRail.start
+  ])
+
+  horizontalDistance([ORIGIN, upperArmRail.start]) == bucketBlendX
+  verticalDistance([ORIGIN, upperArmRail.start]) == upperRailZ
+  horizontalDistance([ORIGIN, upperArmRail.end]) == tabOuterTopCornerCenterX
+  verticalDistance([ORIGIN, upperArmRail.end]) == upperRailZ
+
+  horizontalDistance([ORIGIN, upperOuterCornerRound.center]) == tabOuterTopCornerCenterX
+  verticalDistance([ORIGIN, upperOuterCornerRound.center]) == tabOuterTopCornerCenterZ
+  radius(upperOuterCornerRound) == tabOuterCornerRadius
+  horizontalDistance([ORIGIN, upperOuterCornerRound.end]) == tabRootX
+  verticalDistance([ORIGIN, upperOuterCornerRound.end]) == tabOuterTopCornerCenterZ
+
+  horizontalDistance([ORIGIN, upperTabInboardSide.end]) == tabRootX
+  verticalDistance([ORIGIN, upperTabInboardSide.end]) == upperTabTopZ
+  horizontalDistance([ORIGIN, upperTabTop.end]) == tabOuterX
+  verticalDistance([ORIGIN, upperTabTop.end]) == upperTabTopZ
+  horizontalDistance([ORIGIN, upperTabFace.end]) == tabOuterX
+  verticalDistance([upperTabFace.end, ORIGIN]) == tabSideHalfWidth
+  horizontalDistance([ORIGIN, upperTabBottom.end]) == tabRootX
+  verticalDistance([upperTabBottom.end, ORIGIN]) == tabSideHalfWidth
+
+  horizontalDistance([ORIGIN, upperScoopLead.end]) == tabRootX
+  verticalDistance([upperScoopLead.end, ORIGIN]) == tabSideHalfWidth + interTabLeadLength
+
+  horizontalDistance([ORIGIN, clampScoop.center]) == scoopCenterX
+  verticalDistance([clampScoop.center, ORIGIN]) == clampHoleSpacing / 2
+  radius(clampScoop) == scoopArcRadius
+
+  horizontalDistance([ORIGIN, lowerScoopLead.start]) == tabRootX
+  verticalDistance([lowerScoopLead.start, ORIGIN]) == clampHoleSpacing - tabSideHalfWidth - interTabLeadLength
+  horizontalDistance([ORIGIN, lowerScoopLead.end]) == tabRootX
+  verticalDistance([lowerScoopLead.end, ORIGIN]) == clampHoleSpacing - tabSideHalfWidth
+
+  horizontalDistance([ORIGIN, lowerTabTop.end]) == tabOuterX
+  verticalDistance([lowerTabTop.end, ORIGIN]) == clampHoleSpacing - tabSideHalfWidth
+  horizontalDistance([ORIGIN, lowerTabFace.end]) == tabOuterX
+  verticalDistance([lowerTabFace.end, ORIGIN]) == clampHoleSpacing + tabSideHalfWidth
+  horizontalDistance([ORIGIN, lowerTabBottom.end]) == tabRootX
+  verticalDistance([lowerTabBottom.end, ORIGIN]) == clampHoleSpacing + tabSideHalfWidth
+
+  horizontalDistance([ORIGIN, lowerTabInboardSide.end]) == tabRootX
+  verticalDistance([lowerTabInboardSide.end, ORIGIN]) == -lowerOuterCornerCenterZ
+  horizontalDistance([ORIGIN, lowerOuterCornerRound.center]) == lowerOuterCornerCenterX
+  verticalDistance([lowerOuterCornerRound.center, ORIGIN]) == -lowerOuterCornerCenterZ
+  radius(lowerOuterCornerRound) == tabOuterCornerRadius
+  horizontalDistance([ORIGIN, lowerOuterCornerRound.end]) == lowerOuterCornerCenterX
+  verticalDistance([lowerOuterCornerRound.end, ORIGIN]) == -lowerRailStartZ
+
+  horizontalDistance([ORIGIN, lowerRailRear.end]) == midArmStationX
+  verticalDistance([lowerRailRear.end, ORIGIN]) == -midArmLowerZ
+  horizontalDistance([ORIGIN, lowerRailFront.end]) == bucketMountForwardOffset
+  verticalDistance([lowerRailFront.end, ORIGIN]) == bucketEndRadius
+  horizontalDistance([ORIGIN, bucketEndArc.center]) == bucketMountForwardOffset
+  radius(bucketEndArc) == bucketEndRadius
+  horizontalDistance([ORIGIN, upperBucketFacet.start]) == bucketMountForwardOffset
+  verticalDistance([ORIGIN, upperBucketFacet.start]) == bucketEndRadius
+}
+
+armRegion = region(point = [100mm, -16mm], sketch = outerProfile)
+armWeb = extrude(
+  armRegion,
+  length = plateThickness,
+  symmetric = true,
+  method = NEW,
+  tagEnd = $capEnd001,
+  tagStart = $capStart001,
+)
+tabHoleProfile = sketch(on = XY) {
+  tabHole = circle(start = [var 2.75mm, var 0mm], center = [var 0mm, var 0mm])
+
+  coincident([tabHole.center, ORIGIN])
+  horizontal([tabHole.center, tabHole.start])
+  diameter(tabHole) == clampHoleDiameter
+}
+
+mainHoleProfile = sketch(on = XZ) {
+  turnSignalHole = circle(start = [var 95.25mm, var 0mm], center = [var 90mm, var 0mm])
+  bucketMountHole = circle(start = [var 190.25mm, var 0mm], center = [var 185mm, var 0mm])
+  horizontal([ORIGIN, turnSignalHole.center])
+  horizontalDistance([ORIGIN, turnSignalHole.center]) == turnSignalForwardOffset
+  horizontal([
+    turnSignalHole.center,
+    turnSignalHole.start
+  ])
+  diameter(turnSignalHole) == turnSignalHoleDiameter
+
+horizontal([ORIGIN, bucketMountHole.center])
+  horizontalDistance([ORIGIN, bucketMountHole.center]) == bucketMountForwardOffset
+  horizontal([
+    bucketMountHole.center,
+    bucketMountHole.start
+  ])
+  diameter(bucketMountHole) == bucketMountHoleDiameter
+}
+turnSignalLocatorSketch = sketch(on = XZ) {
+
+  turnSignalLocatorHole = circle(
+    start = [var 76.5mm, var 0mm],
+    center = [var 74mm, var 0mm]
+  )
+
+  diameter(turnSignalLocatorHole) == 5mm
+}
+
+turnSignalLocatorCutter = extrude(
+  region(point = [74mm, 0mm], sketch = turnSignalLocatorSketch),
+  length = plateThickness + 2mm,
+  symmetric = true,
+  method = NEW
+)
+|> translate(y = plateThickness / 2 - 4mm, global = true)
+
+upperClampCutter = extrude(
+  region(point = [0mm, 0mm], sketch = tabHoleProfile),
+  length = tabHoleCutLength,
+  symmetric = true,
+  method = NEW,
+)
+  |> translate(x = tabHoleCenterX, global = true)
+lowerClampCutter = extrude(
+  region(point = [0mm, 0mm], sketch = tabHoleProfile),
+  length = tabHoleCutLength,
+  symmetric = true,
+  method = NEW,
+)
+  |> translate(x = tabHoleCenterX, z = -clampHoleSpacing, global = true)
+turnSignalCutter = extrude(
+  region(point = [90mm, 0mm], sketch = mainHoleProfile),
+  length = mainHoleCutLength,
+  symmetric = true,
+  method = NEW,
+)
+
+bucketMountCutter = extrude(
+  region(point = [185mm, 0mm], sketch = mainHoleProfile),
+  length = mainHoleCutLength,
+  symmetric = true,
+  method = NEW,
+)
+
+hiddenSketches = hide([
+  outerProfile,
+  tabHoleProfile,
+  mainHoleProfile,
+  turnSignalLocatorSketch
+])
+
+armWithClampHoles = subtract(
+  [armWeb[0]],
+  tools = [
+    upperClampCutter[0],
+    lowerClampCutter[0]
+  ],
+)
+
+zeroDsrMountArm = subtract(
+  [armWithClampHoles[0]],
+  tools = [
+    turnSignalLocatorCutter[0],
+    turnSignalCutter[0],
+    bucketMountCutter[0]
+  ],
+)
+  |> appearance(color = "#090b0d", roughness = 42, metalness = 70)
+
+fillet001 = fillet(
+  zeroDsrMountArm,
+  tags = getCommonEdge(faces = [
+    armRegion.tags.upperTabInboardSide,
+    armRegion.tags.upperTabTop
+  ]),
+  radius = 5
+)
+
+fillet002 = fillet(
+  zeroDsrMountArm,
+  tags = getCommonEdge(faces = [
+    armRegion.tags.upperTabBottom,
+    armRegion.tags.upperScoopLead
+  ]),
+  radius = 5
+)
+
+fillet003 = fillet(
+  zeroDsrMountArm,
+  tags = getCommonEdge(faces = [
+    armRegion.tags.lowerScoopLead,
+    armRegion.tags.lowerTabTop
+  ]),
+  radius = 5
+)
+
+fillet004 = fillet(
+  zeroDsrMountArm,
+  tags = getCommonEdge(faces = [
+    armRegion.tags.lowerTabBottom,
+    armRegion.tags.lowerTabInboardSide
+  ]),
+  radius = 5
+)
+
+fillet005 = fillet(zeroDsrMountArm, tags = getCommonEdge(faces = [armRegion.tags.upperTabFace, capEnd001]), radius = 2)
+
+fillet006 = fillet(zeroDsrMountArm, tags = getCommonEdge(faces = [armRegion.tags.lowerTabFace, capEnd001]), radius = 2)
+
+fillet007 = fillet(
+  zeroDsrMountArm,
+  tags = getCommonEdge(faces = [
+    armRegion.tags.upperTabFace,
+    capStart001
+  ]),
+  radius = 2,
+)
+fillet008 = fillet(
+  zeroDsrMountArm,
+  tags = getCommonEdge(faces = [
+    armRegion.tags.lowerTabFace,
+    capStart001
+  ]),
+  radius = 2,
+)
